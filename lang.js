@@ -1,0 +1,4 @@
+(function(){var d=document.documentElement,L=['en','ru','es'],q=new URLSearchParams(location.search).get('lang'),n=(navigator.language||'en').slice(0,2),l=L.indexOf(q)>=0?q:L.indexOf(n)>=0?n:'en';
+d.lang=l;d.dataset.lang=l;document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('title');document.title=t.dataset[l]||t.textContent;
+document.querySelectorAll('.lang a').forEach(function(a){if(a.lang===l)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+document.querySelectorAll('a[data-p]').forEach(function(a){a.href=a.dataset.p+'?lang='+l+(a.dataset.h||'')})})})();
